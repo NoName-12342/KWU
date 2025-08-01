@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Banking Syariah - SyariahPay</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 12px;
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+            animation: modalSlideIn 0.3s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-header {
+            padding: 24px 24px 0;
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 24px;
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: #dbeafe;
+            color: #2563eb;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+
+        .modal-title {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1f2937;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .modal-description {
+            color: #6b7280;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .modal-content {
+            padding: 0 24px 24px;
+        }
+
+        .tabs {
+            border-bottom: 1px solid #e5e7eb;
+            margin-bottom: 24px;
+        }
+
+        .tab-list {
+            display: flex;
+            gap: 0;
+        }
+
+        .tab-button {
+            padding: 12px 24px;
+            border: none;
+            background: none;
+            color: #6b7280;
+            font-weight: 500;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.3s;
+            flex: 1;
+            text-align: center;
+        }
+
+        .tab-button.active {
+            color: #2563eb;
+            border-bottom-color: #2563eb;
+        }
+
+        .tab-button:hover {
+            color: #2563eb;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .benefit-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        .benefit-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+            padding: 8px 0;
+        }
+
+        .check-icon {
+            width: 16px;
+            height: 16px;
+            color: #10b981;
+            flex-shrink: 0;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 24px;
+        }
+
+        .btn {
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            flex: 1;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: #10b981;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #059669;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #6b7280;
+            border: 1px solid #d1d5db;
+        }
+
+        .btn-secondary:hover {
+            background: #f9fafb;
+            color: #374151;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #6b7280;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .close-btn:hover {
+            background: #f3f4f6;
+            color: #374151;
+        }
+
+        .modal-wrapper {
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <div class="modal-wrapper">
+        <div class="modal">
+            <button class="close-btn" onclick="closeModal()">&times;</button>
+            
+            <div class="modal-header">
+                <div class="feature-icon">
+                    <svg width="32" height="32" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M6.5,10C7.3,10 8,9.3 8,8.5C8,7.7 7.3,7 6.5,7C5.7,7 5,7.7 5,8.5C5,9.3 5.7,10 6.5,10M9,13H4V14H9V13M9,15H4V16H9V15M9,17H4V18H9V17M11,9H22V7H11V9M11,12H22V10H11V12M11,15H22V13H11V15M11,18H22V16H11V18M2,20H24V4H2V20Z"/>
+                    </svg>
+                </div>
+                <h2 class="modal-title">Multi-Banking Syariah</h2>
+                <p class="modal-description">
+                    Kelola semua rekening bank syariah Anda dalam satu aplikasi dengan keamanan tingkat bank
+                </p>
+            </div>
+
+            <div class="modal-content">
+                <div class="tabs">
+                    <div class="tab-list">
+                        <button class="tab-button active" onclick="switchTab('benefits')">Keuntungan</button>
+                        <button class="tab-button" onclick="switchTab('how')">Cara Kerja</button>
+                        <button class="tab-button" onclick="switchTab('compliance')">Compliance</button>
+                    </div>
+                </div>
+
+                <div id="benefits" class="tab-content active">
+                    <ul class="benefit-list">
+                        <li class="benefit-item">
+                            <svg class="check-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            <span>Integrasi 15+ bank syariah</span>
+                        </li>
+                        <li class="benefit-item">
+                            <svg class="check-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            <span>Saldo real-time</span>
+                        </li>
+                        <li class="benefit-item">
+                            <svg class="check-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            <span>Mutasi otomatis</span>
+                        </li>
+                        <li class="benefit-item">
+                            <svg class="check-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            <span>Dashboard terpusat untuk semua rekening</span>
+                        </li>
+                        <li class="benefit-item">
+                            <svg class="check-icon" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/>
+                            </svg>
+                            <span>Laporan keuangan komprehensif</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div id="how" class="tab-content">
+                    <p>Koneksi aman dengan API resmi bank syariah menggunakan teknologi Open Banking. Semua data dienkripsi end-to-end dan tidak disimpan di server kami. Sinkronisasi real-time memastikan informasi saldo dan transaksi selalu update tanpa perlu login manual ke setiap bank.</p>
+                </div>
+
+                <div id="compliance" class="tab-content">
+                    <p>Enkripsi end-to-end untuk keamanan data dengan standar ISO 27001. Semua koneksi bank telah mendapat persetujuan OJK dan menggunakan protokol keamanan yang sama dengan mobile banking resmi. Data pribadi dilindungi sesuai UU Perlindungan Data Pribadi.</p>
+                </div>
+
+                <div class="modal-actions">
+                    <a href="#" class="btn btn-primary">Mulai Gunakan</a>
+                    <a href="#" class="btn btn-secondary">Pelajari Lebih Lanjut</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.classList.remove('active');
+            });
+            
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function closeModal() {
+            window.close();
+        }
+    </script>
+</body>
+</html>
